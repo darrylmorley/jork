@@ -44,7 +44,7 @@ You need three things ready. Here is how to get each one.
 
 ### 1. Your Telegram user ID
 
-Your personal numeric ID - not your username, not a bot. Just a number like `850713022`.
+Your personal numeric ID - not your username, not a bot. Just a number like `123713022`.
 
 - Open Telegram and message **@userinfobot**
 - It replies with your ID instantly
@@ -73,13 +73,17 @@ Claude Code runs locally and gives Jork full tool use - file access, bash, web, 
 - After installing, run `claude login` - it opens a browser to authenticate
 - That is it. No API key needed.
 
-**Option B - Anthropic API key**
+**Option B - Z.AI (Zhipu AI)**
+
+GLM-4.7, GLM-5, GLM-5-Turbo for agents. Sign up at **https://z.ai/subscribe?ic=3OVRZMUEPQ** (referral - free trial, helps me) or [z.ai](https://z.ai/) directly. Then get your API key at **https://z.ai/manage-apikey/apikey-list**. No base URL or model selection needed - setup handles it automatically.
+
+**Option C - Anthropic API key**
 
 Direct API access. Get your key at **https://console.anthropic.com** - create an account, go to API Keys, generate one.
 
-**Option C - OpenAI or any compatible API**
+**Option D - OpenAI or any compatible API**
 
-Works with OpenAI, DeepSeek, Groq, Together, Zhipu, or any OpenAI-compatible endpoint. You need the base URL, model name, and API key from your provider.
+Works with OpenAI, DeepSeek, Groq, Together, or any OpenAI-compatible endpoint. You need the base URL, model name, and API key from your provider.
 
 ---
 
@@ -139,6 +143,7 @@ Jork/
 | Provider | Setting | Notes |
 |----------|---------|-------|
 | Claude CLI | `claude-cli` | Default. Full tool use. Needs Claude Code installed and logged in. |
+| Z.AI (Zhipu) | `zai` | Set LLM_API_KEY only. Uses GLM-4.7 via Anthropic-compatible endpoint. |
 | Anthropic API | `anthropic` | Set LLM_API_KEY. No CLI needed. |
 | OpenAI | `openai` | Set LLM_API_KEY, LLM_MODEL |
 | OpenAI-compatible | `openai` | Also set LLM_BASE_URL (DeepSeek, Groq, Together, etc.) |

@@ -64,10 +64,11 @@ async function main() {
     console.log('');
     console.log('  STEP 3 - AI interaction (llm)');
     console.log('  [1] Claude CLI  (uses your Claude Code install, no extra key needed)');
-    console.log('  [2] Anthropic API  (claude-sonnet / claude-opus via API key)');
-    console.log('  [3] OpenAI / compatible  (GPT-4, DeepSeek, Groq, etc.)');
+    console.log('  [2] Z.AI (Zhipu AI - GLM-4.7, GLM-5, GLM-5-Turbo for agents)');
+    console.log('  [3] Anthropic API  (claude-sonnet / claude-opus via API key)');
+    console.log('  [4] OpenAI / compatible  (GPT-4, DeepSeek, Groq, etc.)');
     console.log('');
-    const choice = (await ask('  Choose 1, 2, or 3: ')).trim();
+    const choice = (await ask('  Choose 1, 2, 3, or 4: ')).trim();
 
     if (choice === '1') {
         env = setKey(env, 'LLM_PROVIDER', 'claude-cli');
@@ -85,6 +86,17 @@ async function main() {
             console.log('  Install it first, then run npm run setup again.');
         }
     } else if (choice === '2') {
+        console.log('');
+        console.log('  Sign up at https://z.ai/subscribe?ic=3OVRZMUEPQ (referral - free trial)');
+        console.log('  Or go to z.ai directly. Then: https://z.ai/manage-apikey/apikey-list');
+        const key = (await ask('  Enter your Z.AI API key: ')).trim();
+        env = setKey(env, 'LLM_PROVIDER', 'zai');
+        env = setKey(env, 'LLM_API_KEY', key);
+        env = setKey(env, 'ZAI_BASE_URL', 'https://api.z.ai/api/anthropic');
+        env = setKey(env, 'ZAI_MODEL', 'glm-4.7');
+        console.log('');
+        console.log('  Z.AI configured with GLM-4.7 model.');
+    } else if (choice === '3') {
         console.log('');
         console.log('  Get your key at https://console.anthropic.com');
         const key = (await ask('  Enter your Anthropic API key: ')).trim();

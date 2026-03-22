@@ -133,6 +133,29 @@ function invokeAnthropic(systemPrompt, userPrompt) {
     });
 }
 
+// ---- Z.AI (Zhipu AI - Anthropic-compatible) ----
+
+function invokeZai(systemPrompt, userPrompt) {
+    return new Promise(function(resolve) {
+        var Anthropic = require('@anthropic-ai/sdk');
+        var client = new Anthropic.Anthropic({
+            apiKey: cfg.LLM_API_KEY,
+            baseURL: cfg.ZAI_BASE_URL
+        });
+        client.messages.create({
+            model: cfg.ZAI_MODEL,
+            max_tokens: 2000,
+            system: systemPrompt,
+            messages: [{ role: 'user', content: userPrompt }]
+        }).then(function(res) {
+            resolve(res.content[0].text || null);
+        }).catch(function(e) {
+            console.log('[LLM] Z.AI error: ' + (e.message || e));
+            resolve(null);
+        });
+    });
+}
+
 // ---- Unified invoke ----
 // opts.tools = true for work mode (autonomous tasks with tool access)
 // opts.tools = false/undefined for chat mode (text only, fast)
@@ -149,6 +172,10 @@ function invoke(prompt, opts) {
 
     if (provider === 'anthropic') {
         return invokeAnthropic(systemPrompt, prompt);
+    }
+
+    if (provider === 'zai') {
+        return invokeZai(systemPrompt, prompt);
     }
 
     return invokeOpenAI(systemPrompt, prompt);

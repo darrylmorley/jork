@@ -34,6 +34,8 @@ module.exports = {
     LLM_BASE_URL: process.env.LLM_BASE_URL || 'https://api.openai.com/v1',
     LLM_MODEL: process.env.LLM_MODEL || 'gpt-4o',
     ANTHROPIC_MODEL: process.env.LLM_MODEL || 'claude-opus-4-6',
+    ZAI_BASE_URL: process.env.ZAI_BASE_URL || 'https://api.z.ai/api/anthropic',
+    ZAI_MODEL: process.env.ZAI_MODEL || 'glm-4.7',
 
     JORK_NAME: process.env.JORK_NAME || 'Jork',
 
